@@ -1,0 +1,66 @@
+NOTE: Option OBS changed to 100.
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT $country_bins defined (2 ranges).
+NOTE: FORMAT budget_bins defined (4 ranges).
+NOTE: FORMAT gross_bins defined (4 ranges).
+NOTE: FORMAT imdb_score_bins defined (4 ranges).
+NOTE: FORMAT grossfmt defined (4 ranges).
+NOTE: DATA movie_analytic_file
+
+NOTE: Processing inline DATALINES (24 lines)
+
+NOTE: Read 24 rows from DATALINES.
+NOTE: Wrote movie_analytic_file (24 rows, 12 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA new_country_data
+
+
+NOTE: Read 24 rows from movie_analytic_file.
+NOTE: Wrote new_country_data (24 rows, 12 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset budget_gross_summary has 5 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset imdb_score_summary has 5 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA new_imdb_score_data
+
+
+NOTE: Read 24 rows from movie_analytic_file.
+NOTE: Wrote new_imdb_score_data (24 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset gross_sumstat has 30 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC SORT data=gross_sumstat
+
+NOTE: Read 30 rows from gross_sumstat.
+NOTE: Wrote gross_mean_sorted (6 rows, 5 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SORT data=Movie_analytic_file
+
+NOTE: Read 24 rows from Movie_analytic_file.
+NOTE: Wrote sorted_by_gross (24 rows, 12 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset gross_summary has 3 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC FREQ
+NOTE: Output dataset grossQ_by_actor has 24 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: PROC SORT data=grossQ_by_actor
+
+NOTE: Read 24 rows from grossQ_by_actor.
+NOTE: Wrote grossQ_by_actor_sorted (12 rows, 3 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC PRINT data=movie_analytic_file
+
+NOTE: PROC PRINT completed: 24 observations printed, 6 variables

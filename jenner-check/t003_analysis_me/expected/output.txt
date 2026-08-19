@@ -1,0 +1,114 @@
+           Research Question: Do some genres do better than others in theaters (i.e. have the highest gross)?
+          Rationale: Action movies are thought to be the highest grossing movies. Does the data support this?
+
+
+    genre    mean gross
+---------  ------------
+Action     $451,343,922
+Adventure  $253,787,044
+           $177,705,429
+Comedy      $38,487,275
+
+... 2 more observations (showing 4 of 6)
+
+
+The genre "family" has the highest average gross but it should be noted that the genre only contains 3 movies and the standard deviation is very high.
+The "action" genre is actually fourth in average gross.
+                                   Movies titles from the top 4 genres order by gross
+
+
+  Obs      genre        movie_title         gross
+-----  ---------  -----------------  ------------
+    1  Action     Skyline Protocol   $760,505,847
+    2  Action     Hollow Meridian    $620,000,000
+    3  Action     Ash and Ember      $458,991,599
+    4  Action     Iron Season        $448,130,642
+    5  Action     Nightfall Rally    $336,530,303
+    6  Action     Winterlight        $330,249,062
+    7  Adventure  Harbor of Kings    $309,404,152
+    8  Adventure  The Long Reprieve  $301,956,980
+    9  Action     The Static Hour    $205,000,000
+   10  Adventure  Redshift Canyon    $150,000,000
+   13  Family     Windward Bound      $45,000,000
+   22  Family     Ferris and Fable     $4,900,000
+   23  Family     Paperwhite Garden    $4,200,000
+
+
+The top ten highest grossing films are all action films
+                         Research Question: Are there actors whose movies consistently do well?
+          Rationale: Hollywood tends to reuse actors who are considered "hot" at the moment. Does this payoff?
+
+
+           Actor 1     Gross  Count
+------------------  --------  -----
+Alan Ridgeway       Gross Q4      1
+Bea Whitcombe       Gross Q4      1
+Corey Blanchard     Gross Q4      1
+Declan Ash          Gross Q4      1
+Dmitri Volkov       Gross Q4      1
+Henrik Vall         Gross Q4      1
+Julian Okonkwo      Gross Q4      1
+Kellan Ford         Gross Q4      1
+Nora Fenwick        Gross Q4      1
+Priya Chandrasekar  Gross Q4      1
+
+... 2 more observations (showing 10 of 12)
+
+
+The report displays the number of movies by actor where the gross was in the top 25 percent
+The names on the top ten list are not surprising. There may be some basis for thinking that getting certain actors will result in a box office hit.
+                 Research Question: Are movies getting more expensive to make (i.e. Budget over time)?
+                                 Rationale: To help movie studios budget future movies.
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : budget
+
+                                N
+        title_year            Obs              N           Mean        Std Dev        Minimum        Maximum
+        ----------------------------------------------------------------------------------------------------
+        2005                    1              1     2000000.00              .     2000000.00     2000000.00
+        2006                    1              1     6000000.00              .     6000000.00     6000000.00
+        2007                    3              3   187666666.67   159581744.99     5000000.00   300000000.00
+        2008                    1              1    15000000.00              .    15000000.00    15000000.00
+        2009                    3              3   163500000.00   138716437.38     3500000.00   250000000.00
+        2010                    2              2     5500000.00     3535533.91     3000000.00     8000000.00
+        2011                    2              2   115000000.00   120208152.80    30000000.00   200000000.00
+        2012                    3              3    91333333.67   137642047.58     4000000.00   250000000.00
+        2013                    2              2    57500000.00    45961940.78    25000000.00    90000000.00
+        2014                    1              1     5000000.00              .     5000000.00     5000000.00
+        2015                    3              3   108106292.00   125432713.43    12000000.00   250000000.00
+        2016                    2              2   147500000.50   144956889.44    45000001.00   250000000.00
+        ----------------------------------------------------------------------------------------------------
+
+
+Also see chart "Average Budget by Year"
+                                                 Average Budget by Year
+
+PROC GPLOT Output
+Data: budget_sumstat
+
+Variables: title_year, _TYPE_, _FREQ_, AvgBudget
+
+title_year      _TYPE_      _FREQ_   AvgBudget
+----------  ----------  ----------  ----------
+         .           0          24  97117453.25
+      2005           1           1     2000000
+      2006           1           1     6000000
+      2007           1           3  187666666.66666666
+      2008           1           1    15000000
+      2009           1           3   163500000
+      2010           1           2     5500000
+      2011           1           2   115000000
+      2012           1           3  91333333.66666667
+      2013           1           2    57500000
+      2014           1           1     5000000
+      2015           1           3   108106292
+      2016           1           2  147500000.5
+
+title_year: N=12, Min=2005, Max=2016, Mean=2010.5000, Sum=24126
+_TYPE_: N=13, Min=0, Max=1, Mean=0.9231, Sum=12
+_FREQ_: N=13, Min=1, Max=24, Mean=3.6923, Sum=48
+AvgBudget: N=13, Min=2000000, Max=187666666.66666666, Mean=77017211.2372, Sum=1001223746.0833333
+
+The budget seems to be increasing exponentially over time.

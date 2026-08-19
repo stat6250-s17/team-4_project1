@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_analysis_lw",
+  "source_file": "STAT6250-02_s17-team-4_project1_data_analysis_by_LW.sas",
+  "source_blob_sha": "93b1be2e3797fafacb15caf582466da4d9eb1896",
+  "source_commit": "8d667586e8df41d5b0b804cdbd283b3e69ff33ec",
+  "notes": "Three research-question analyses (country vs imdb_score via PROC MEANS, budget vs gross via PROC FREQ crosstab, imdb_score vs gross via PROC GLM one-way ANOVA + PROC UNIVARIATE on residuals) unchanged from the original. The %include of the sibling data-preparation script is inlined (same synthetic 24-row sample as the t001 bundle) since a Jenner bundle is one self-contained script."
+}

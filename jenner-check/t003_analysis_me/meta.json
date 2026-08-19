@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_analysis_me",
+  "source_file": "STAT6250-02_s17-team-4_project1_data_analysis_by_ME.sas",
+  "source_blob_sha": "334a3311351087f20b06ef3a87b9573684d619cc",
+  "source_commit": "8d667586e8df41d5b0b804cdbd283b3e69ff33ec",
+  "notes": "Four analyses (genre vs gross via PROC PRINT/PROC MEANS, top titles by genre, top actors by gross quartile via PROC FREQ, budget-over-time via PROC MEANS + PROC GPLOT) unchanged from the original. The %include of the sibling data-preparation script is inlined (same synthetic 24-row sample as the t001 bundle) since a Jenner bundle is one self-contained script."
+}

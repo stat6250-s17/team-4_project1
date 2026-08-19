@@ -1,0 +1,28 @@
+
+          movie_title  country      genre     budget      gross  imdb_score
+---------------------  -------  ---------  ---------  ---------  ----------
+Skyline Protocol       USA      Action     237000000  760505847         7.9
+Harbor of Kings        UK       Adventure  300000000  309404152         7.1
+The Quiet Static       USA      Drama       12000000   20074175         6.8
+Iron Season            USA      Action     250000000  448130642         8.5
+Little Orchard         USA      Comedy       8000000   25517500         6.2
+Copper Hills           France   Drama        4000000    3200000         6.6
+Nightfall Rally        USA      Action     258000000  336530303         6.2
+Paperwhite Garden      USA      Family       3000000    4200000         7.8
+Ash and Ember          USA      Action     250000000  458991599         7.5
+The Long Reprieve      UK       Adventure  250000000  301956980         7.5
+Winterlight            Canada   Action     250000000  330249062         6.9
+Meridian Falls         USA      Comedy       2000000    9500000         5.5
+Bright Static          USA      Comedy      25000000   62318876           6
+The Salt Line          USA      Drama       15000000   18500000         7.2
+Windward Bound         USA      Family       5000000   45000000         4.9
+Hollow Meridian        USA      Action     200000000  620000000         8.1
+The Amber Hour         France   Drama        6000000    5333658         5.8
+Quiet Harbor           USA      Comedy      45000001   90000000         6.6
+Redshift Canyon        USA      Adventure   90000000  150000000         7.3
+The Last Cartographer  UK       Drama       20000001   25000000         6.3
+Ferris and Fable       USA      Family       3500000    4900000           7
+The Static Hour        USA      Action      62318876  205000000         6.9
+Coldwater Junction     USA      Comedy       5000000    5100000         5.2
+The Orchard Line       USA      Drama       30000000   25517501         7.6
+

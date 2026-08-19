@@ -1,0 +1,91 @@
+NOTE: Option OBS changed to 100.
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT $country_bins defined (2 ranges).
+NOTE: FORMAT budget_bins defined (4 ranges).
+NOTE: FORMAT gross_bins defined (4 ranges).
+NOTE: FORMAT imdb_score_bins defined (4 ranges).
+NOTE: FORMAT grossfmt defined (4 ranges).
+NOTE: DATA movie_analytic_file
+
+NOTE: Processing inline DATALINES (24 lines)
+
+NOTE: Read 24 rows from DATALINES.
+NOTE: Wrote movie_analytic_file (24 rows, 12 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA new_country_data
+
+
+NOTE: Read 24 rows from movie_analytic_file.
+NOTE: Wrote new_country_data (24 rows, 12 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset budget_gross_summary has 5 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset imdb_score_summary has 5 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA new_imdb_score_data
+
+
+NOTE: Read 24 rows from movie_analytic_file.
+NOTE: Wrote new_imdb_score_data (24 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset gross_sumstat has 30 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC SORT data=gross_sumstat
+
+NOTE: Read 30 rows from gross_sumstat.
+NOTE: Wrote gross_mean_sorted (6 rows, 5 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SORT data=Movie_analytic_file
+
+NOTE: Read 24 rows from Movie_analytic_file.
+NOTE: Wrote sorted_by_gross (24 rows, 12 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset gross_summary has 3 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC FREQ
+NOTE: Output dataset grossQ_by_actor has 24 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: PROC SORT data=grossQ_by_actor
+
+NOTE: Read 24 rows from grossQ_by_actor.
+NOTE: Wrote grossQ_by_actor_sorted (12 rows, 3 columns).
+NOTE: PROC SORT statement used.
+NOTE: Option TITLE changed to Research Question:Does US movies have a higher imdb_score than other country movies ?.
+NOTE: Option TITLE2 changed to Rationale:This indicates how the US-made movies are different from the other country movies based on the audience ratings..
+NOTE: Option FOOTNOTE1 changed to Based on the above output, we can see that all the five numbers (min,q1,median,q3,max) of non-US-made movies are higher than that of US-made movies..
+NOTE: Option FOOTNOTE2 changed to In a conclusion, the other country movies actually have a higher imdb_score than US movies, indicating a high quality of film production all over the world..
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: Option TITLE changed to Research Question:Can "budget" be used to predict the "gross" income of a movie ?.
+NOTE: Option TITLE2 changed to Rationale:This helps determine if the movies that make more money are associated with a higher investment for manufacturing..
+NOTE: Option FOOTNOTE1 changed to Based on the output, we see that at the Q1 budget level, the Q1 quartile of gross has the largest frequency. At the Q2 budget level, the Q2 quartile of gross has the largest frequency. At the Q3 budget level, the Q3 quartile of gross has the largest frequency. At the Q4 budget level, the Q4 quartile of gross has the largest frequency..
+NOTE: Option FOOTNOTE2 changed to Although the exact number of gross income can not be determined by budget, we can still observe a trend that as the budget level goes up, the gross will increase, and there should be a positive relationship between the two variables..
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: Option TITLE changed to Research Question:Is a high "imdb_score" associated with more "gross" income of a movie ?.
+NOTE: Option TITLE2 changed to Rationale:This helps assess if the online rating of a movie matches with its popularity in the theater..
+NOTE: Option FOOTNOTE1 changed to Based on the output, we see from the side-by-side boxplot that Q4 imdb_score group is apparently associated with a higher gross income than Q1 imdb_score group, but each group has many outliers, indicating the response values are not normally distributed..
+NOTE: Option FOOTNOTE2 changed to From the ANOVA table, the R-square value value is 0.032875, meaning that only 3.3% of the variation in the response variable "gross" can be explained by the model..
+NOTE: Option FOOTNOTE3 changed to From the qqplot, the residuals do not follow a normal distribution at all, and our assumption for performing one-way ANOVA fails. Thus, we should consider other models or a transformation of the data instead..
+NOTE: PROC GLM data=new_imdb_score_data
+
+NOTE: OUTPUT dataset written to: /tmp/work/r_f6dd64da98754efeb4dbcf8166892336/work/1b6d8f5e-79c8-4f3e-b924-fb35e7dd4662/resids.avro
+NOTE: MEANS sidecar written to: /tmp/work/r_f6dd64da98754efeb4dbcf8166892336/work/1b6d8f5e-79c8-4f3e-b924-fb35e7dd4662/resids_means.json
+NOTE: ODS plot written: glm_residuals_vs_predicted.spec.json
+NOTE: ODS plot written: glm_residual_histogram_panel.spec.json
+NOTE: ODS plot written: glm_residuals_vs_obs_order.spec.json
+NOTE: ODS plot written: glm_qq_plot.spec.json
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+NOTE: PROC UNIVARIATE
