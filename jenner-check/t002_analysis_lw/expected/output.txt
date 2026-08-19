@@ -1,0 +1,121 @@
+                 Research Question:Does US movies have a higher imdb_score than other country movies ?
+Rationale:This indicates how the US-made movies are different from the other country movies based on the audience ratings.
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : imdb_score
+
+                       N
+          country    Obs        Minimum      Lower Quartile         Median      Upper Quartile        Maximum
+          ---------------------------------------------------------------------------------------------------
+          Not_USA      6      5.8000000           6.3000000      6.7500000           7.1000000      7.5000000
+          USA         18      4.9000000           6.2000000      6.9500000           7.6000000      8.5000000
+          ---------------------------------------------------------------------------------------------------
+
+
+Based on the above output, we can see that all the five numbers (min,q1,median,q3,max) of non-US-made movies are higher than that of US-made movies.
+In a conclusion, the other country movies actually have a higher imdb_score than US movies, indicating a high quality of film production all over the world.
+                   Research Question:Can "budget" be used to predict the "gross" income of a movie ?
+Rationale:This helps determine if the movies that make more money are associated with a higher investment for manufacturing.
+
+                                                   The FREQ Procedure
+
+Table of budget by gross
+
+Frequency
+
+budget    |  Q1 gross |  Q2 gross |  Q3 gross |  Q4 gross |      Total
+----------+-----------+-----------+-----------+-----------+-----------
+Q1 budget |         5 |         1 |         1 |         0 |          7
+----------+-----------+-----------+-----------+-----------+-----------
+Q2 budget |         0 |         3 |         0 |         0 |          3
+----------+-----------+-----------+-----------+-----------+-----------
+Q3 budget |         0 |         1 |         1 |         1 |          3
+----------+-----------+-----------+-----------+-----------+-----------
+Q4 budget |         0 |         0 |         0 |        11 |         11
+----------+-----------+-----------+-----------+-----------+-----------
+Total     |         5 |         5 |         2 |        12 |         24
+
+
+Based on the output, we see that at the Q1 budget level, the Q1 quartile of gross has the largest frequency. At the Q2 budget level, the Q2 quartile of gross has the largest frequency. At the Q3 budget level, the Q3 quartile of gross has the largest frequency. At the Q4 budget level, the Q4 quartile of gross has the largest frequency.
+Although the exact number of gross income can not be determined by budget, we can still observe a trend that as the budget level goes up, the gross will increase, and there should be a positive relationship between the two variables.
+               Research Question:Is a high "imdb_score" associated with more "gross" income of a movie ?
+        Rationale:This helps assess if the online rating of a movie matches with its popularity in the theater.
+
+                              The GLM Procedure                              
+                           Class Level Information                           
+
+Class         Levels  Values                                                 
+----------  --------  -------------------------------------------------------
+imdb_score         4  Q1 imdb_score Q2 imdb_score Q3 imdb_score Q4 imdb_score
+
+Number of Observations Read        24
+Number of Observations Used        24
+
+                                        The GLM Procedure                                        
+                                    Dependent Variable: gross                                    
+
+Source                 DF             Sum of Squares              Mean Square   F Value    Pr > F
+---------------  --------  -------------------------  -----------------------  --------  --------
+Model                   3   280605191666042528.00000  93535063888680848.00000      2.26    0.1123
+Error                  20   826385827570429312.00000  41319291378521464.00000                    
+Corrected Total        23  1106991019236471808.00000                                             
+
+R-Square  Coeff Var          Root MSE        gross Mean
+--------  ---------  ----------------  ----------------
+0.253485  114.38675  203271472.121696  177705428.958333
+
+Source            DF                 Type I SS              Mean Square   F Value    Pr > F
+----------  --------  ------------------------  -----------------------  --------  --------
+imdb_score         3  280605191666042528.00000  93535063888680848.00000      2.26    0.1123
+
+Source            DF               Type III SS              Mean Square   F Value    Pr > F
+----------  --------  ------------------------  -----------------------  --------  --------
+imdb_score         3  280605191666042368.00000  93535063888680784.00000      2.26    0.1123
+
+              Means for Effect: imdb_score               
+
+Level                     Mean          Std Dev         N
+-------------  ---------------  ---------------  --------
+Q1 imdb_score   19866666.66667   21877004.67005         3
+Q2 imdb_score   90940067.40000  138825788.81777         5
+Q3 imdb_score  137546769.85714  143133851.94851         7
+Q4 imdb_score  309755841.00000  279601150.05543         9
+
+                           t Tests (LSD) for imdb_score                            
+
+Group 1        Group 2              Difference              LSD  Pr > |t|  Sig     
+-------------  -------------  ----------------  ---------------  --------  --------
+Q1 imdb_score  Q2 imdb_score   -71073400.73333  309658132.50354    0.6373          
+Q1 imdb_score  Q3 imdb_score  -117680103.19048  292599432.16180    0.4114          
+Q1 imdb_score  Q4 imdb_score  -289889174.33333  282677907.14519    0.0449  ***     
+Q2 imdb_score  Q3 imdb_score   -46606702.45714  248278851.18353    0.6995          
+Q2 imdb_score  Q4 imdb_score  -218815773.60000  236505305.29269    0.0679          
+Q3 imdb_score  Q4 imdb_score  -172209071.14286  213684412.41096    0.1083          
+
+              Means for Effect: imdb_score               
+
+Level                     Mean          Std Dev         N
+-------------  ---------------  ---------------  --------
+Q1 imdb_score   19866666.66667   21877004.67005         3
+Q2 imdb_score   90940067.40000  138825788.81777         5
+Q3 imdb_score  137546769.85714  143133851.94851         7
+Q4 imdb_score  309755841.00000  279601150.05543         9
+
+Levene's Test for Homogeneity of Variance
+
+Statistic    Pr > F
+---------  --------
+   3.5440    0.0331
+
+
+Based on the output, we see from the side-by-side boxplot that Q4 imdb_score group is apparently associated with a higher gross income than Q1 imdb_score group, but each group has many outliers, indicating the response values are not normally distributed.
+From the ANOVA table, the R-square value value is 0.032875, meaning that only 3.3% of the variation in the response variable "gross" can be explained by the model.
+From the qqplot, the residuals do not follow a normal distribution at all, and our assumption for performing one-way ANOVA fails. Thus, we should consider other models or a transformation of the data instead.
+               Research Question:Is a high "imdb_score" associated with more "gross" income of a movie ?
+        Rationale:This helps assess if the online rating of a movie matches with its popularity in the theater.
+
+
+Based on the output, we see from the side-by-side boxplot that Q4 imdb_score group is apparently associated with a higher gross income than Q1 imdb_score group, but each group has many outliers, indicating the response values are not normally distributed.
+From the ANOVA table, the R-square value value is 0.032875, meaning that only 3.3% of the variation in the response variable "gross" can be explained by the model.
+From the qqplot, the residuals do not follow a normal distribution at all, and our assumption for performing one-way ANOVA fails. Thus, we should consider other models or a transformation of the data instead.

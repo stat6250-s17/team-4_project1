@@ -1,0 +1,27 @@
+{
+  "_captured_at": "2026-08-19T00:00:00Z",
+  "_captured_run_id": "r_f6dd64da98754efeb4dbcf8166892336",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote movie_analytic_file (24 rows, 12 columns).",
+    "NOTE: PROC GLM data=new_imdb_score_data",
+    "NOTE: PROC GLM statement used.",
+    "NOTE: PROC UNIVARIATE"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "output_contains": [
+    "The MEANS Procedure",
+    "Table of budget by gross",
+    "The GLM Procedure",
+    "t Tests (LSD) for imdb_score",
+    "Levene's Test for Homogeneity of Variance"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

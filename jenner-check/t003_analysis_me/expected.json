@@ -1,0 +1,25 @@
+{
+  "_captured_at": "2026-08-19T00:00:00Z",
+  "_captured_run_id": "r_27dc8d313c1b49be8b7038007d00a010",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote movie_analytic_file (24 rows, 12 columns).",
+    "NOTE: PROC MEANS statement used.",
+    "NOTE: PROC GPLOT"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "output_contains": [
+    "Do some genres do better than others",
+    "The top ten highest grossing films are all action films",
+    "Analysis Variable : budget",
+    "Average Budget by Year"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

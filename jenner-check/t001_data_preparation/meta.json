@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_data_preparation",
+  "source_file": "STAT6250-02_s17-team-4_project1_data_preparation.sas",
+  "source_blob_sha": "b940d875346c446a2b48c52f2fc6b2dba94e3f22",
+  "source_commit": "8d667586e8df41d5b0b804cdbd283b3e69ff33ec",
+  "notes": "Builds the shared analytic dataset (proc format bins + movie_analytic_file) used by both analysis scripts. The proc http fetch of movie_metadata_edit.xls (public IMDB 5000 Kaggle dataset) is replaced with a 24-row synthetic sample matching the same 12-column schema; every PROC FORMAT/SORT/MEANS/FREQ step is unchanged. A trailing PROC PRINT was added to confirm the analytic dataset builds end to end."
+}
